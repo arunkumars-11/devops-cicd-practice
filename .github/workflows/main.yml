@@ -1,5 +1,4 @@
-
-name: My First CI Pipeline
+name: DevOps CI Pipeline
 
 on:
   push:
@@ -9,9 +8,22 @@ on:
   workflow_dispatch:
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Print welcome message
-        run: echo "Hello! My first GitHub Actions workflow is running."
+      - name: Build
+        run: echo "Building application"
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test
+        run: echo "Testing application"
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deploying application"
