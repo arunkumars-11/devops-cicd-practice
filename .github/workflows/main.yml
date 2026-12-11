@@ -1,3 +1,4 @@
+
 name: DevOps CI Pipeline
 
 on:
@@ -14,8 +15,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Build
-        run: echo "Building application"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Verify Python
+        run: python --version
+
+      - name: Verify Flask installation
+        run: pip show flask
 
   test:
     needs: build
@@ -23,7 +35,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Test
         run: echo "Testing application"
 
@@ -33,6 +45,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        
+
       - name: Deploy
         run: echo "Deploying application"
