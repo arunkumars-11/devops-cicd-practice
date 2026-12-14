@@ -36,8 +36,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Test
-        run: echo "Testing application"
+      - name: Run Flask tests
+        run: |
+          pip install pytest
+          pytest test_app.py
 
   deploy:
     needs: test
