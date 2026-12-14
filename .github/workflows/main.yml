@@ -1,38 +1,10 @@
-
-name: DevOps CI Pipeline
-
-on:
-  push:
-    branches:
-      - main
-
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install dependencies
-        run: pip install -r requirements.txt
-
-      - name: Verify Python
-        run: python --version
-
-      - name: Verify Flask installation
-        run: pip show flask
-
   test:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -41,12 +13,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-  deploy:
-    needs: test
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      - name: Install pytest
+        run: pip install pytest
 
-      - name: Deploy
-        run: echo "Deploying application"
+      - name: Run Flask tests
+        run: pytest test_app.py
